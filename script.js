@@ -807,3 +807,55 @@ toggle.<span class="f">onclick</span> = () =&gt; {
     b.addEventListener('pointerleave', () => b.style.transform = '');
   });
 })();
+
+/* ---------- 17. CV popup (PDF এর নাম বসাতে হবে index.html এর data-cv="" এ) ---------- */
+(function cvPopup() {
+  const btn = $('#cvOpen'), box = $('#cvModal');
+  if (!btn || !box) return;
+  const body = $('#cvBody'), dl = $('#cvDl');
+  btn.addEventListener('click', () => {
+    const src = (btn.dataset.cv || '').trim();
+    dl.hidden = !src;
+    if (!src) {
+      body.innerHTML = '<div class="cv-msg"><p><b>Your CV will appear here.</b></p><p>Add your PDF file name in <code>data-cv=""</code> inside index.html</p></div>';
+    } else {
+      dl.href = src;
+      dl.download = decodeURIComponent(src.split('/').pop().split('?')[0]);
+      body.innerHTML = '';
+      if (navigator.pdfViewerEnabled === false) { // most phones cannot show a PDF inside a page
+        body.innerHTML = '<div class="cv-msg"><p>Preview is not supported on this device.</p><a class="btn" target="_blank" rel="noopener">Open CV</a></div>';
+        $('a', body).href = src;
+      } else {
+        const f = document.createElement('iframe');
+        f.title = 'Resume preview'; f.src = src;
+        body.appendChild(f);
+      }
+    }
+    box.showModal();
+  });
+  /* সরাসরি ডাউনলোড: ফাইলটি এনে "ডাউনলোড ফাইল" হিসেবে সেভ করানো হয়, যাতে মোবাইলেও শুধু খুলে না যায় */
+  let direct = false;
+  dl.addEventListener('click', async (e) => {
+    if (direct) return; // second, programmatic click: let the browser save it
+    e.preventDefault();
+    if (dl.dataset.busy) return;
+    dl.dataset.busy = '1';
+    const label = dl.textContent, url = dl.href, name = dl.download;
+    dl.textContent = 'Downloading…';
+    const a = document.createElement('a');
+    a.download = name;
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(res.status);
+      const blob = new Blob([await res.arrayBuffer()], { type: 'application/octet-stream' });
+      a.href = URL.createObjectURL(blob);
+      box.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    } catch { // e.g. page opened straight from a folder: use the normal link
+      direct = true; dl.click(); direct = false;
+    }
+    dl.textContent = label; delete dl.dataset.busy;
+  });
+  $('#cvClose').addEventListener('click', () => box.close());
+  box.addEventListener('click', e => { if (e.target === box) box.close(); });
+})();
