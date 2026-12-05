@@ -613,3 +613,35 @@ section[data-num]::after { content: attr(data-num); position: absolute; right: m
   .svc .ico * { stroke-dashoffset: 0; } .wordmark span { clip-path: none; }
 }
 html { overflow-x: clip; }
+
+/* ---------- CV button + popup (About) ---------- */
+.cv-cta { position: relative; z-index: 3; display: inline-block; margin-top: 56px; }
+.cv-btn svg, .cv-btn:hover svg { transform: none; }
+.cv-btn:hover svg { animation: cvBob .7s ease-in-out; }
+@keyframes cvBob { 50% { transform: translateY(-4px) rotate(-8deg); } }
+.cv-tip { position: absolute; left: 0; bottom: calc(100% + 14px); white-space: nowrap; pointer-events: none; padding: 8px 15px; border-radius: 12px; font: 500 .8rem var(--mono); color: #fff; background: var(--ink2); border: 1px solid var(--c2); box-shadow: 0 14px 34px -10px rgba(123, 92, 255, .8); opacity: 0; transform: translateY(10px) scale(.94); transition: opacity .3s, transform .45s var(--ease); }
+.cv-tip::after { content: ""; position: absolute; left: 34px; top: 100%; width: 10px; height: 10px; margin-top: -5px; background: var(--ink2); border: solid var(--c2); border-width: 0 1px 1px 0; transform: rotate(45deg); }
+.cv-cta:hover .cv-tip, .cv-cta:focus-within .cv-tip { opacity: 1; transform: none; }
+
+.cv-modal { margin: auto; width: min(920px, 100% - 24px); height: min(880px, 100% - 32px); max-width: none; max-height: none; padding: 1.5px; border: 0; border-radius: 24px; color: var(--text); background: var(--grad); box-shadow: 0 40px 100px -20px rgba(123, 92, 255, .6); overflow: hidden; }
+.cv-modal[open] { display: flex; flex-direction: column; animation: cvIn .55s var(--ease); }
+.cv-modal::backdrop { background: rgba(4, 4, 12, .8); backdrop-filter: blur(8px); }
+@keyframes cvIn { from { opacity: 0; transform: translateY(36px) scale(.95); } }
+.cv-head { display: flex; align-items: center; gap: 12px; padding: 16px 18px; background: var(--ink2); border-radius: 22.5px 22.5px 0 0; }
+.cv-head > div { margin-right: auto; min-width: 0; }
+.cv-head h3 { font: 800 1.15rem/1.3 var(--display); color: #fff; }
+.cv-head p { font: 500 .72rem var(--mono); color: var(--dim); }
+.cv-dl { padding: 10px 18px; border-radius: 13px; font-weight: 600; font-size: .9rem; color: #fff; white-space: nowrap; background: var(--grad); transition: transform .3s var(--ease), box-shadow .3s; }
+.cv-dl:hover { transform: translateY(-2px); box-shadow: 0 10px 28px -8px var(--c1); }
+.cv-dl[hidden] { display: none; }
+.cv-x { flex: none; width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--line); background: transparent; cursor: pointer; }
+.cv-x:hover { border-color: var(--c1); }
+.cv-body { flex: 1; min-height: 0; display: flex; background: var(--ink); border-radius: 0 0 22.5px 22.5px; }
+.cv-body iframe { width: 100%; height: 100%; border: 0; border-radius: inherit; background: #fff; }
+.cv-msg { margin: auto; padding: 28px; text-align: center; display: grid; justify-items: center; gap: 14px; }
+.cv-msg code { font-family: var(--mono); color: var(--pink-soft); }
+html:has(.cv-modal[open]) { overflow: hidden; }
+/* the custom cursor sits under the popup, so use the normal one here */
+body.has-cursor .cv-modal, body.has-cursor .cv-modal * { cursor: auto; }
+body.has-cursor .cv-modal :is(a, button) { cursor: pointer; }
+@media (max-width: 480px) { .cv-cta, .cv-btn { width: 100%; } .cv-btn { justify-content: center; } .cv-head p { display: none; } .cv-head { padding: 12px; gap: 8px; } .cv-head h3 { font-size: .95rem; } .cv-dl { padding: 9px 12px; font-size: .8rem; } }
