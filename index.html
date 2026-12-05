@@ -239,6 +239,21 @@
             <div class="count"><b data-n="4">0</b><span>Service areas</span></div>
             <div class="count"><b data-n="100" data-s="%">0</b><span>Responsive</span></div>
           </div>
+          <!--
+          ============ এখানে আপনার সিভি বসান ============
+          ১) আপনার PDF ফাইলটি index.html এর পাশে একই ফোল্ডারে রাখুন
+          ২) নিচের data-cv="" এর ভেতরে ফাইলের নাম লিখুন, যেমন: data-cv="Shahin-CV.pdf"
+          ===============================================
+          -->
+          <div class="cv-cta" data-reveal>
+            <span class="cv-tip" id="cvTip" role="tooltip">✨ Read my story in one page</span>
+            <button type="button" class="btn btn-p mag cv-btn" id="cvOpen" data-cv="CV_Md_Shahin_Hosen_Bogra.pdf" aria-describedby="cvTip"
+              aria-haspopup="dialog" data-cursor>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5M9 13h6M9 17h4" />
+              </svg><span>View My Resume</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
@@ -611,6 +626,19 @@
       <a href="#home" class="totop" data-cursor>Back to top ↑</a>
     </div>
   </footer>
+
+  <!-- CV popup -->
+  <dialog class="cv-modal" id="cvModal" aria-labelledby="cvTitle">
+    <div class="cv-head">
+      <div>
+        <h3 id="cvTitle">Shahin Hosen</h3>
+        <p>Web Developer · Resume</p>
+      </div>
+      <a class="cv-dl" id="cvDl" download>↓ Download CV</a>
+      <button type="button" class="cv-x" id="cvClose" aria-label="Close">✕</button>
+    </div>
+    <div class="cv-body" id="cvBody"></div>
+  </dialog>
 
   <div id="toast" role="status"></div>
   <script src="script.js" defer></script>
